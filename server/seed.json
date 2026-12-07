@@ -1,0 +1,361 @@
+{
+ "tickets": [
+  {
+   "id": "#BL-202611-0042",
+   "title": "Jalan berlubang di Jl. Teuku Umar",
+   "cat": "jalan",
+   "agency": "Dinas Pekerjaan Umum",
+   "district": "Kedaton",
+   "kel": "Kedaton",
+   "loc": "Depan Gang Mawar, Jl. Teuku Umar",
+   "desc": "Lubang besar sedalam sekitar 20 cm membahayakan pengendara motor, terutama saat malam hari dan hujan.",
+   "status": "Diproses",
+   "officer": "Budi Santoso",
+   "progress": 40,
+   "evidence": false,
+   "lat": -5.4062,
+   "lng": 105.2641,
+   "history": [
+    [
+     "2026-11-24 09:12:44 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-24 13:40:10 WIB",
+     "Admin Pusat",
+     "Diverifikasi & disetujui",
+     "Diteruskan ke Dinas Pekerjaan Umum"
+    ],
+    [
+     "2026-11-25 08:05:31 WIB",
+     "Admin OPD",
+     "Ditugaskan ke Budi Santoso",
+     ""
+    ],
+    [
+     "2026-11-27 10:22:03 WIB",
+     "Petugas",
+     "Progres 40%",
+     "Material aspal sedang disiapkan"
+    ]
+   ],
+   "ownerNik": "3271000000000001"
+  },
+  {
+   "id": "#BL-202611-0038",
+   "title": "Jalan amblas di Perum Way Halim",
+   "cat": "jalan",
+   "agency": "Dinas Pekerjaan Umum",
+   "district": "Sukarame",
+   "kel": "Way Dadi",
+   "loc": "Blok C No. 12",
+   "desc": "Badan jalan amblas dan retak setelah hujan, berbahaya bagi pengendara.",
+   "status": "Selesai",
+   "officer": "Rina Marlina",
+   "progress": 100,
+   "evidence": true,
+   "lat": -5.3801,
+   "lng": 105.2977,
+   "history": [
+    [
+     "2026-11-15 07:50:02 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-15 11:00:00 WIB",
+     "Admin Pusat",
+     "Diverifikasi & disetujui",
+     ""
+    ],
+    [
+     "2026-11-16 09:00:00 WIB",
+     "Admin OPD",
+     "Ditugaskan ke Rina Marlina",
+     ""
+    ],
+    [
+     "2026-11-20 15:30:00 WIB",
+     "Petugas",
+     "Bukti penyelesaian diunggah",
+     ""
+    ],
+    [
+     "2026-11-21 08:15:00 WIB",
+     "Admin OPD",
+     "Bukti diperiksa — Selesai",
+     ""
+    ]
+   ],
+   "ownerNik": "3271000000000001"
+  },
+  {
+   "id": "#BL-202611-0051",
+   "title": "Halte dan lampu taman rusak di Jl. Z.A. Pagar Alam",
+   "cat": "fasum",
+   "agency": "Dinas Perumahan dan Kawasan Permukiman",
+   "district": "Rajabasa",
+   "kel": "Rajabasa",
+   "loc": "Dekat kampus, 5 tiang",
+   "desc": "Atap halte bocor dan lima lampu taman tidak menyala sejak dua minggu.",
+   "status": "Perlu Perbaikan",
+   "officer": "",
+   "progress": 0,
+   "evidence": false,
+   "lat": -5.3631,
+   "lng": 105.2461,
+   "history": [
+    [
+     "2026-11-28 19:02:11 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-29 09:30:45 WIB",
+     "Admin Pusat",
+     "Diminta perbaikan",
+     "Mohon lengkapi foto dan patokan lokasi yang lebih jelas."
+    ]
+   ],
+   "ownerNik": "3271000000000001"
+  },
+  {
+   "id": "#BL-202611-0055",
+   "title": "Tumpukan sampah di pasar Tugu",
+   "cat": "sampah",
+   "agency": "Dinas Lingkungan Hidup",
+   "district": "Tanjung Karang Pusat",
+   "kel": "Enggal",
+   "loc": "Belakang Pasar Tugu",
+   "desc": "Sampah tidak diangkut 4 hari, bau menyengat.",
+   "status": "Menunggu Verifikasi",
+   "officer": "",
+   "progress": 0,
+   "evidence": false,
+   "lat": -5.4278,
+   "lng": 105.261,
+   "history": [
+    [
+     "2026-11-30 06:40:00 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ]
+   ],
+   "ownerNik": "1871000000000420"
+  },
+  {
+   "id": "#BL-202611-0057",
+   "title": "Jalan amblas di persimpangan Kedaton",
+   "cat": "jalan",
+   "agency": "Dinas Pekerjaan Umum",
+   "district": "Kedaton",
+   "kel": "Sidodadi",
+   "loc": "Simpang Kedaton",
+   "desc": "Aspal ambles sekitar 1 meter di tengah persimpangan.",
+   "status": "Menunggu Penanganan",
+   "officer": "",
+   "progress": 0,
+   "evidence": false,
+   "lat": -5.4011,
+   "lng": 105.2702,
+   "history": [
+    [
+     "2026-11-29 14:11:00 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-30 08:20:00 WIB",
+     "Admin Pusat",
+     "Diverifikasi & disetujui",
+     ""
+    ]
+   ],
+   "ownerNik": "1871000000000420"
+  },
+  {
+   "id": "#BL-202611-0049",
+   "title": "Gazebo taman kota rusak",
+   "cat": "fasum",
+   "agency": "Dinas Perumahan dan Kawasan Permukiman",
+   "district": "Rajabasa",
+   "kel": "Labuhan Ratu",
+   "loc": "Taman Labuhan Ratu",
+   "desc": "Atap dan lantai gazebo taman roboh, membahayakan pengunjung.",
+   "status": "Diproses",
+   "officer": "Hendra Wijaya",
+   "progress": 70,
+   "evidence": true,
+   "lat": -5.3701,
+   "lng": 105.2511,
+   "history": [
+    [
+     "2026-11-22 10:00:00 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-22 15:00:00 WIB",
+     "Admin Pusat",
+     "Diverifikasi & disetujui",
+     ""
+    ],
+    [
+     "2026-11-23 09:00:00 WIB",
+     "Admin OPD",
+     "Ditugaskan ke Hendra Wijaya",
+     ""
+    ],
+    [
+     "2026-11-30 16:45:00 WIB",
+     "Petugas",
+     "Bukti diunggah, menunggu pemeriksaan",
+     "Perbaikan gazebo 70%"
+    ]
+   ],
+   "ownerNik": "1871000000000420"
+  },
+  {
+   "id": "#BL-202611-0044",
+   "title": "Laporan tidak jelas (iklan)",
+   "cat": "sampah",
+   "agency": "Dinas Lingkungan Hidup",
+   "district": "Sukarame",
+   "kel": "Korpri Jaya",
+   "loc": "-",
+   "desc": "Isi laporan tidak berkaitan dengan layanan publik.",
+   "status": "Ditolak",
+   "officer": "",
+   "progress": 0,
+   "evidence": false,
+   "lat": -5.39,
+   "lng": 105.3,
+   "history": [
+    [
+     "2026-11-20 20:00:00 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-21 08:00:00 WIB",
+     "Admin Pusat",
+     "Ditolak",
+     "Konten tidak relevan dengan layanan publik."
+    ]
+   ],
+   "ownerNik": "1871000000000420"
+  },
+  {
+   "id": "#BL-202612-0001",
+   "title": "Bangku taman dan trotoar rusak",
+   "cat": "fasum",
+   "agency": "Dinas Perumahan dan Kawasan Permukiman",
+   "district": "Teluk Betung Selatan",
+   "kel": "Pesawahan",
+   "loc": "Taman Pesawahan",
+   "desc": "Bangku taman patah dan ubin trotoar terangkat, rawan membuat pejalan terjatuh.",
+   "status": "Diajukan",
+   "officer": "",
+   "progress": 0,
+   "evidence": false,
+   "lat": -5.4501,
+   "lng": 105.2655,
+   "history": [
+    [
+     "2026-12-01 07:30:00 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ]
+   ],
+   "ownerNik": "1871000000000420"
+  },
+  {
+   "id": "#BL-202611-0053",
+   "title": "Pembuangan sampah liar di bantaran sungai",
+   "cat": "sampah",
+   "agency": "Dinas Lingkungan Hidup",
+   "district": "Teluk Betung Selatan",
+   "kel": "Gunung Mas",
+   "loc": "Bantaran Way Lunik",
+   "desc": "Warga membuang sampah rumah tangga ke sungai, menimbulkan bau dan potensi banjir.",
+   "status": "Diproses",
+   "officer": "Agus Salim",
+   "progress": 30,
+   "evidence": false,
+   "lat": -5.4411,
+   "lng": 105.2688,
+   "history": [
+    [
+     "2026-11-26 08:00:00 WIB",
+     "Pelapor",
+     "Laporan dikirim",
+     ""
+    ],
+    [
+     "2026-11-26 13:00:00 WIB",
+     "Admin Pusat",
+     "Diverifikasi & disetujui",
+     "Diteruskan ke Dinas Lingkungan Hidup"
+    ],
+    [
+     "2026-11-27 09:00:00 WIB",
+     "Admin OPD",
+     "Ditugaskan ke Agus Salim",
+     ""
+    ],
+    [
+     "2026-11-29 11:00:00 WIB",
+     "Petugas",
+     "Progres 30%",
+     "Pembersihan tahap awal"
+    ]
+   ],
+   "ownerNik": "1871000000000420"
+  }
+ ],
+ "logs": [
+  [
+   "2026-12-01 07:30:00 WIB",
+   "Sistem",
+   "Tiket #BL-202612-0001 dibuat & dirutekan ke Dinas Perumahan dan Kawasan Permukiman"
+  ],
+  [
+   "2026-11-30 16:45:00 WIB",
+   "Hendra Wijaya",
+   "Unggah bukti #BL-202611-0049"
+  ],
+  [
+   "2026-11-30 08:20:00 WIB",
+   "Drs. Ahmad Fauzi",
+   "Menyetujui #BL-202611-0057"
+  ],
+  [
+   "2026-11-29 09:30:45 WIB",
+   "Drs. Ahmad Fauzi",
+   "Minta perbaikan #BL-202611-0051"
+  ]
+ ],
+ "mappings": [
+  {
+   "cat": "jalan",
+   "agency": "Dinas Pekerjaan Umum"
+  },
+  {
+   "cat": "sampah",
+   "agency": "Dinas Lingkungan Hidup"
+  },
+  {
+   "cat": "fasum",
+   "agency": "Dinas Perumahan dan Kawasan Permukiman"
+  }
+ ]
+}

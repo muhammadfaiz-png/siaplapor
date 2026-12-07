@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petugas Lapangan — SIAP Lapor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+<script src="js/tailwind-config.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="view-petugas" class="min-h-screen bg-surface">
+  <header class="fixed top-0 inset-x-0 h-14 bg-surface/90 backdrop-blur-xl z-40 shadow-sm">
+    <div class="max-w-2xl mx-auto h-full px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-primary font-bold"><span class="material-symbols-outlined text-secondary">engineering</span>Petugas Lapangan</div>
+      <div class="flex items-center gap-2"><span id="petNip" class="font-mono text-caption bg-surface-container px-2 py-1 rounded-full"></span><button class="p-2 rounded-lg text-error hover:bg-error-container" onclick="logout()"><span class="material-symbols-outlined">logout</span></button></div>
+    </div>
+  </header>
+  <main class="max-w-2xl mx-auto pt-20 pb-10 px-4 space-y-4">
+    <div><h1 class="text-headline-md text-primary">Tugas Saya</h1><p class="text-body-sm text-on-surface-variant" id="petugasSub"></p></div>
+    <div id="taskList" class="space-y-4"></div>
+    <div id="taskDetail" class="hidden-view space-y-4"></div>
+  </main>
+</div>
+<script src="js/common.js"></script>
+<script src="js/petugas.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk / Daftar — SIAP Lapor Bandar Lampung</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+<script src="js/tailwind-config.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="view-auth" class="min-h-screen bg-surface flex items-center justify-center p-4">
+  <div class="max-w-6xl w-full grid grid-cols-12 rounded-xl overflow-hidden shadow-sm">
+    <div class="hidden md:flex col-span-5 bg-primary text-on-primary p-10 flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-2 font-bold text-title-md"><span class="material-symbols-outlined">campaign</span>SIAP Lapor</div>
+        <h2 class="text-headline-md mt-10">Suara Anda, dasar layanan publik yang lebih baik.</h2>
+        <p class="text-body-md mt-4 opacity-80">“Pengaduan yang tercatat, terarah, dan terpantau adalah langkah awal pelayanan yang transparan.”</p>
+      </div>
+      <div class="bg-primary-container/60 rounded-lg p-4 text-body-sm"><div class="flex gap-2"><span class="material-symbols-outlined">emergency</span><div><strong>Kondisi darurat?</strong><br>Hubungi layanan darurat <span class="font-mono">112</span> untuk penanganan segera.</div></div></div>
+    </div>
+    <div class="col-span-12 md:col-span-7 bg-surface-container-lowest p-5 sm:p-6 md:p-10">
+      <div class="flex md:hidden items-center justify-between bg-primary text-on-primary rounded-lg px-4 py-2.5 mb-4"><span class="flex items-center gap-1.5 font-semibold text-body-sm"><span class="material-symbols-outlined" style="font-size:18px">campaign</span>SIAP Lapor</span><span class="font-mono text-caption opacity-90">Darurat: 112</span></div>
+      <a href="index.html" class="text-body-sm text-secondary flex items-center gap-1 mb-4 w-fit"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Beranda</a>
+      <div class="bg-surface-container p-1 rounded-lg grid grid-cols-2 gap-1 mb-6">
+        <button id="roleTab-warga" class="btn" onclick="switchRole('warga')">Masyarakat</button>
+        <button id="roleTab-aparatur" class="btn" onclick="switchRole('aparatur')">Aparatur / Petugas</button>
+      </div>
+      <h1 id="authTitle" class="text-headline-md text-primary">Masuk</h1>
+      <p id="authSub" class="text-body-sm text-on-surface-variant mb-5"></p>
+      <form id="authForm" onsubmit="event.preventDefault();submitAuth()" novalidate class="space-y-4">
+        <div id="f-aparatur" class="hidden-view"><label class="lbl">Peran</label>
+          <select id="aparaturRole" class="inp">
+            <option value="pusat">Admin Pusat (Diskominfo)</option>
+            <option value="opd:pu">Admin Dinas Pekerjaan Umum</option>
+            <option value="opd:lh">Admin Dinas Lingkungan Hidup</option>
+            <option value="opd:perkim">Admin Dinas Perumahan &amp; Kawasan Permukiman</option>
+            <option value="petugas:pu">Petugas Lapangan — Dinas PU</option>
+            <option value="petugas:lh">Petugas Lapangan — Dinas Lingkungan Hidup</option>
+            <option value="petugas:perkim">Petugas Lapangan — Dinas Perkim</option>
+          </select></div>
+        <div id="f-nama" class="hidden-view"><label class="lbl">Nama Lengkap</label><input id="nama" class="inp" placeholder="Nama sesuai identitas"><p class="err text-caption text-error mt-1"></p></div>
+        <div id="f-nik"><label id="nikLbl" class="lbl">NIK</label><input id="nik" class="inp font-mono" inputmode="numeric" maxlength="16" placeholder="16 digit NIK"><p class="err text-caption text-error mt-1"></p></div>
+        <div id="f-email" class="hidden-view"><label class="lbl">Email</label>
+          <div class="flex gap-2"><input id="email" type="email" class="inp" placeholder="nama@email.com"><button type="button" id="codeBtn" class="btn btn-g shrink-0" onclick="requestCode()">Kirim Kode</button></div>
+          <p class="err text-caption text-error mt-1"></p></div>
+        <div id="f-code" class="hidden-view bg-surface-container-low rounded-xl p-4">
+          <label class="lbl">Kode Verifikasi Email</label>
+          <input id="code" class="inp font-mono tracking-[0.3em] sm:tracking-[0.5em] text-center text-title-md" inputmode="numeric" maxlength="6" placeholder="••••••"><p class="err text-caption text-error mt-1"></p>
+          <p class="text-caption text-on-surface-variant mt-2 flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">mail</span><span id="codeHint">Kode 6 digit dikirim ke email Anda. Berlaku 10 menit.</span></p>
+          <div id="devInbox" class="hidden-view mt-3 bg-tertiary-fixed text-tertiary-container rounded-lg p-3 text-body-sm"></div>
+        </div>
+        <div><label class="lbl">Kata Sandi</label><div class="relative"><input id="pw" type="password" class="inp !pr-10" placeholder="Minimal 8 karakter" oninput="pwStrength()"><button type="button" class="absolute right-2.5 top-2.5 text-outline hover:text-primary" onclick="togglePw('pw',this)" aria-label="Tampilkan kata sandi"><span class="material-symbols-outlined">visibility</span></button></div><p class="err text-caption text-error mt-1"></p>
+          <div id="f-meter" class="hidden-view mt-2"><div class="flex gap-1"><div class="h-1.5 flex-1 rounded-full bg-surface-container-high pwb"></div><div class="h-1.5 flex-1 rounded-full bg-surface-container-high pwb"></div><div class="h-1.5 flex-1 rounded-full bg-surface-container-high pwb"></div><div class="h-1.5 flex-1 rounded-full bg-surface-container-high pwb"></div></div><p id="pwText" class="text-caption text-on-surface-variant mt-1">Kekuatan: -</p></div></div>
+        <div id="f-pw2" class="hidden-view"><label class="lbl">Ulangi Kata Sandi</label><input id="pw2" type="password" class="inp"><p class="err text-caption text-error mt-1"></p></div>
+        <button class="btn btn-p w-full !py-3" id="authBtn">Masuk</button>
+      </form>
+      <p id="authToggle" class="text-body-sm text-center text-on-surface-variant mt-5"></p>
+
+      <details id="demoBox" class="mt-6 bg-surface-container-low rounded-xl p-4 text-body-sm">
+        <summary class="cursor-pointer text-label-md text-primary">Akun demo (klik untuk mengisi otomatis)</summary>
+        <div id="demoList" class="mt-3 space-y-1"></div>
+      </details>
+    </div>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
