@@ -67,10 +67,6 @@ let tickets = [], users = [], logs = [], mappings = [];
 async function loadDB() { const d = await API('GET', '/api/db'); tickets = d.tickets; users = d.users; logs = d.logs; mappings = d.mappings; if (d.districts) DISTRICTS = d.districts; }
 const saveTicket = t => API('PUT', '/api/tickets/' + encodeURIComponent(t.id), t).catch(e => toast(e.message, 'error'));
 function liveSync(cb) {
-  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-    setInterval(async () => { try { await loadDB(); cb(); } catch (e) { } }, 5000);
-    return;
-  }
   if (!window.EventSource) return; let tm;
   const es = new EventSource('/api/events');
   es.addEventListener('change', () => { clearTimeout(tm); tm = setTimeout(async () => { try { await loadDB(); cb(); } catch (e) { } }, 200); });

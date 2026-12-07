@@ -3,7 +3,7 @@
 // Perubahan disiarkan real-time ke semua browser lewat Server-Sent Events.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), tls = require('tls');
 const ROOT = path.join(__dirname, '..');
-const DB_FILE = path.join(ROOT, 'data', 'db.json');
+const DB_FILE = process.env.VERCEL ? '/tmp/siaplapor-db.json' : path.join(ROOT, 'data', 'db.json');
 
 /* ---------- .env ---------- */
 try {
@@ -49,7 +49,7 @@ function seedData() {
     ]
   };
 }
-function save() { if (pg) return; fs.mkdirSync(path.dirname(DB_FILE), { recursive: true }); fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 1)); }
+function save() { if (pg) return; try { fs.mkdirSync(path.dirname(DB_FILE), { recursive: true }); fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 1)); } catch (e) {} }
 if (!pg) {
   try { db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); if (!db.districts) { db.districts = DEFAULT_DISTRICTS; save(); } }
   catch (e) { db = seedData(); save(); }
@@ -100,7 +100,10 @@ const mailBody = code => `Halo,\n\nKode verifikasi pendaftaran SIAP Lapor Bandar
 /* ---------- routing ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
-const readBody = req => new Promise(r => { let b = ''; req.on('data', c => { b += c; if (b.length > 5e6) req.destroy(); }); req.on('end', () => { try { r(JSON.parse(b || '{}')); } catch (e) { r({}); } }); });
+const readBody = req => {
+  if (req.body !== undefined) { try { return Promise.resolve(typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {})); } catch (e) { return Promise.resolve({}); } }
+  return new Promise(r => { let b = ''; req.on('data', c => { b += c; if (b.length > 5e6) req.destroy(); }); req.on('end', () => { try { r(JSON.parse(b || '{}')); } catch (e) { r({}); } }); });
+};
 const log = (actor, text) => { const w = wibNow(); db.logs.unshift([w, actor, text]); db.logs = db.logs.slice(0, 300); if (pg) pg.insertLog(w, actor, text).catch(e => console.error('[PG]', e.message)); };
 
 async function api(req, res, url) {
