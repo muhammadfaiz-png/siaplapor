@@ -72,9 +72,10 @@ if('IntersectionObserver' in window){
 
 /* navbar: transparan di atas hero, putih saat di-scroll */
 function navState(){
-  const solid = window.scrollY > 40, pill=$('navPill');
+  const solid = window.scrollY > 40, pill=$('navPill'), wrap=$('navWrap');
+  if(wrap){ wrap.classList.toggle('bg-surface/90', solid); wrap.classList.toggle('backdrop-blur-md', solid); }
   pill.classList.toggle('bg-white/10', !solid); pill.classList.toggle('border-white/15', !solid);
-  pill.classList.toggle('bg-white/90', solid); pill.classList.toggle('border-surface-container', solid); pill.classList.toggle('shadow-lg', solid);
+  pill.classList.toggle('bg-white', solid); pill.classList.toggle('border-surface-container', solid); pill.classList.toggle('shadow-md', solid);
   document.querySelectorAll('.nav-txt').forEach(el=>{ el.classList.toggle('text-white',!solid); el.classList.toggle('text-primary',solid); });
   document.querySelectorAll('.nav-dot').forEach(el=>{ el.classList.toggle('text-tertiary-fixed',!solid); el.classList.toggle('text-secondary',solid); });
   document.querySelectorAll('.nav-link').forEach(el=>{
