@@ -1,4 +1,4 @@
-// SIAP Lapor Bandar Lampung — server prototipe (tanpa dependensi, Node.js >= 16)
+// Laporin Geh Bandar Lampung — server prototipe (tanpa dependensi, Node.js >= 16)
 // Database JSON bersama (data/db.json) yang dipakai Admin Diskominfo, Admin Perangkat Daerah, Petugas & Masyarakat.
 // Perubahan disiarkan real-time ke semua browser lewat Server-Sent Events.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), tls = require('tls');
@@ -23,7 +23,7 @@ const wibNow = () => { const d = new Date(Date.now() + 7 * 3600e3), p = n => Str
 /* ---------- database ---------- */
 const DEFAULT_DISTRICTS = {
   'Tanjung Karang Pusat': ['Pasir Gintung', 'Enggal', 'Kaliawi'],
-  'Kedaton': ['Kedaton', 'Sidodadi', 'Surabaya'],
+  'Kedaton': ['Kedaton', 'Penengahan', 'Penengahan Raya', 'Sidodadi', 'Sukamenanti', 'Sukamenanti Baru', 'Surabaya'],
   'Rajabasa': ['Rajabasa', 'Gedong Meneng', 'Labuhan Ratu'],
   'Sukarame': ['Sukarame', 'Way Dadi', 'Korpri Jaya'],
   'Teluk Betung Selatan': ['Gunung Mas', 'Pesawahan', 'Sumur Putri']
@@ -95,7 +95,7 @@ const pending = new Map(); // fallback jika tidak memakai PostgreSQL
 const getPending = async k => pg ? await pg.getOtp(k) : (pending.get(k) || null);
 const setPending = async (k, o) => pg ? await pg.saveOtp(k, o) : pending.set(k, o);
 const delPending = async k => pg ? await pg.deleteOtp(k) : pending.delete(k);
-const mailBody = code => `Halo,\n\nKode verifikasi pendaftaran SIAP Lapor Bandar Lampung Anda adalah:\n\n    ${code}\n\nKode berlaku 10 menit. Jangan bagikan kode ini kepada siapa pun.\n\n— SIAP Lapor Bandar Lampung`;
+const mailBody = code => `Halo,\n\nKode verifikasi pendaftaran Laporin Geh Bandar Lampung Anda adalah:\n\n    ${code}\n\nKode berlaku 10 menit. Jangan bagikan kode ini kepada siapa pun.\n\n— Laporin Geh Bandar Lampung`;
 
 /* ---------- routing ---------- */
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
@@ -167,7 +167,7 @@ async function api(req, res, url) {
     const code = String(crypto.randomInt(100000, 1000000));
     await setPending(key, { code, exp: Date.now() + 10 * 60e3, tries: 0, sentAt: Date.now() });
     if (SMTP_ON) {
-      try { await sendMail(email, 'Kode Verifikasi SIAP Lapor Bandar Lampung', mailBody(code)); return send(res, 200, { sent: true, mode: 'email' }); }
+      try { await sendMail(email, 'Kode Verifikasi Laporin Geh Bandar Lampung', mailBody(code)); return send(res, 200, { sent: true, mode: 'email' }); }
       catch (e) { console.error('[SMTP]', e.message); await delPending(key); return send(res, 502, { error: 'Gagal mengirim email: ' + e.message }); }
     }
     console.log(`\n[EMAIL SIMULASI] Kepada: ${email}\n  Kode verifikasi: ${code}\n`);
@@ -222,7 +222,7 @@ module.exports = handler;
 if (require.main === module) {
   ensureReady().then(() => {
     http.createServer(handler).listen(PORT, () => {
-      console.log(`SIAP Lapor berjalan di http://localhost:${PORT}`);
+      console.log(`Laporin Geh berjalan di http://localhost:${PORT}`);
       console.log('Database:', pg ? 'PostgreSQL aktif' : 'JSON (data/db.json) — isi DATABASE_URL di .env untuk PostgreSQL');
       console.log(SMTP_ON ? `Email: SMTP aktif (${SMTP.host})` : 'Email: MODE SIMULASI (isi .env untuk mengirim email sungguhan)');
     });

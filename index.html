@@ -3,61 +3,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIAP Lapor Bandar Lampung</title>
+<meta name="theme-color" content="#8b121c">
+<title>Laporin Geh Bandar Lampung — Lihat masalah? Lapor aja.</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
 <script src="js/tailwind-config.js"></script>
 <link rel="stylesheet" href="css/style.css">
+<style>
+  /* ---------- Landing (Gen Z) ---------- */
+  .hero-mesh{background:
+    radial-gradient(60% 60% at 15% 20%, rgba(220,38,38,.58) 0%, transparent 60%),
+    radial-gradient(45% 50% at 85% 15%, rgba(253,230,138,.28) 0%, transparent 60%),
+    radial-gradient(50% 60% at 70% 90%, rgba(245,158,11,.24) 0%, transparent 60%),
+    #6e0d16;}
+  .grain:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .grid-lines{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);}
+  .blob{position:absolute;border-radius:9999px;filter:blur(60px);opacity:.55;animation:blob 14s ease-in-out infinite;}
+  @keyframes blob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.08)}66%{transform:translate(-20px,20px) scale(.95)}}
+  .txt-grad{background:linear-gradient(92deg,#ffffff 0%,#fef08a 50%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .txt-grad-dark{background:linear-gradient(92deg,#c81e1e 0%,#8b121c 55%,#4a070d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .float{animation:float 6s ease-in-out infinite}.float-d{animation-delay:-3s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+  .marquee{display:flex;width:max-content;animation:marquee 28s linear infinite}
+  .marquee-wrap:hover .marquee{animation-play-state:paused}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .tilt{transition:transform .25s ease,box-shadow .25s ease}.tilt:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px rgba(0,37,74,.14)}
+  .glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .btn-pop{transition:transform .15s ease,box-shadow .15s ease}.btn-pop:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #6e0d16}
+  .btn-pop-light:hover{box-shadow:4px 4px 0 #fde68a}
+  .outline-num{-webkit-text-stroke:1.5px #c7d6f5;color:transparent}
+  /* splash */
+  #splash{transition:opacity .45s ease,visibility .45s ease}
+  #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+  .splash-bar{animation:bar 1.2s ease-in-out infinite}
+  @keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+  .pop-in{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes popIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.blob,.float,.marquee,.splash-bar,.pop-in{animation:none}.reveal{opacity:1;transform:none}}
+</style>
 </head>
-<body>
+<body class="bg-surface">
 
+<!-- ============ SPLASH / LOADER ============ -->
+<div id="splash" class="fixed inset-0 z-[300] hero-mesh flex flex-col items-center justify-center text-white">
+  <div class="pop-in w-20 h-20 rounded-[24px] shadow-[0_18px_40px_-8px_rgba(0,0,0,.45)] ring-2 ring-tertiary-fixed/40 overflow-hidden">
+    <img src="assets/logo.svg" alt="Laporin Geh" class="w-full h-full">
+  </div>
+  <p class="mt-5 text-2xl font-black tracking-tight">Laporin Geh<span class="text-tertiary-fixed">.</span></p>
+  <p class="text-body-sm text-white/70 mt-1">Lihat masalah? Lapor aja.</p>
+  <div class="mt-6 w-40 h-1.5 rounded-full bg-white/15 overflow-hidden"><div class="splash-bar w-1/3 h-full rounded-full bg-tertiary-fixed"></div></div>
+</div>
 
-<!-- ============ 1. PUBLIK ============ -->
 <div id="view-public">
-  <nav class="fixed top-0 inset-x-0 h-16 bg-surface/90 backdrop-blur-xl z-50 shadow-sm">
-    <div class="max-w-7xl mx-auto h-full px-4 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2 text-primary font-bold text-title-md"><span class="material-symbols-outlined text-secondary">campaign</span>SIAP Lapor <span class="font-normal text-on-surface-variant hidden sm:inline">Bandar Lampung</span></a>
-      <div class="hidden md:flex items-center gap-6 text-label-md text-on-surface-variant">
-        <a href="#lacak" class="hover:text-primary">Lacak Tiket</a><a href="#kategori" class="hover:text-primary">Kategori</a><a href="#alur" class="hover:text-primary">Alur Kerja</a><a href="#tentang" class="hover:text-primary">Tentang</a>
+  <!-- ============ NAVBAR (floating pill) ============ -->
+  <nav class="fixed top-3 inset-x-3 z-50">
+    <div id="navPill" class="max-w-6xl mx-auto h-14 px-3 sm:px-4 rounded-full bg-white/10 border border-white/15 backdrop-blur-xl flex items-center justify-between transition-all duration-300">
+      <a href="#" class="flex items-center gap-2.5 font-black tracking-tight text-white nav-txt">
+        <img src="assets/logo.svg" alt="Laporin Geh" class="w-9 h-9 rounded-xl shadow-sm">
+        <span>Laporin Geh<span class="text-tertiary-fixed nav-dot">.</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-1 text-label-md">
+        <a href="#lacak" class="nav-link px-3 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10">Lacak</a>
+        <a href="#kategori" class="nav-link px-3 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10">Kategori</a>
+        <a href="#alur" class="nav-link px-3 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10">Cara Kerja</a>
+        <a href="#tentang" class="nav-link px-3 py-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10">Tentang</a>
       </div>
-      <div class="flex gap-2">
-        <button class="btn btn-g" onclick="location.href='login.html'">Masuk</button>
-        <button class="btn btn-p" onclick="location.href='login.html?mode=register'">Daftar</button>
+      <div class="flex items-center gap-1.5">
+        <a href="login.html" class="nav-link px-3 sm:px-4 py-2 rounded-full text-label-md text-white/90 hover:bg-white/10">Masuk</a>
+        <a href="login.html?mode=register" class="px-4 py-2 rounded-full text-label-md font-semibold bg-tertiary-fixed text-primary hover:brightness-95">Daftar</a>
       </div>
     </div>
   </nav>
 
-  <header class="pt-16">
-    <div class="max-w-7xl mx-auto px-4 py-10 md:py-16 grid grid-cols-12 gap-6 md:gap-8 items-center">
+  <!-- ============ HERO ============ -->
+  <header class="relative overflow-hidden hero-mesh grain text-white">
+    <div class="absolute inset-0 grid-lines"></div>
+    <div class="blob w-72 h-72 bg-[#dc2626] -top-10 -left-10"></div>
+    <div class="blob w-80 h-80 bg-[#f59e0b] bottom-0 right-0" style="animation-delay:-5s"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 pt-28 pb-20 md:pt-36 md:pb-28 grid grid-cols-12 gap-10 items-center">
       <div class="col-span-12 lg:col-span-7">
-        <span class="badge bg-secondary-fixed text-primary mb-4"><span class="material-symbols-outlined mr-1" style="font-size:14px">verified_user</span>Layanan Aspirasi &amp; Pengaduan Publik</span>
-        <h1 class="text-headline-lg md:text-[40px] md:leading-[48px] font-semibold text-primary">Sampaikan aspirasi, pantau penanganannya hingga tuntas.</h1>
-        <p class="text-body-md text-on-surface-variant mt-4 max-w-xl">Laporkan masalah layanan publik di lingkungan Anda. Setiap laporan memperoleh nomor tiket, diarahkan ke instansi terkait melalui aturan pemetaan, dan dapat dilacak riwayat statusnya secara transparan.</p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <button class="btn btn-s !py-3 !px-6" onclick="location.href='login.html?mode=register'"><span class="material-symbols-outlined">edit_note</span>Buat Pengaduan</button>
-          <a href="#lacak" class="btn !py-3 !px-6 bg-tertiary-fixed text-tertiary-container hover:brightness-95"><span class="material-symbols-outlined">search</span>Lacak Tiket</a>
+        <span class="inline-flex items-center gap-2 glass rounded-full pl-1.5 pr-3 py-1 text-caption sm:text-label-sm">
+          <span class="bg-tertiary-fixed text-primary rounded-full px-2 py-0.5 font-bold">BARU</span>
+          Pantau laporanmu secara langsung ✨
+        </span>
+        <h1 class="mt-6 text-[36px] leading-[1.06] sm:text-[56px] lg:text-[72px] font-black tracking-[-0.04em]">
+          Lihat masalah?<br><span class="txt-grad">Lapor aja.</span><br>Kita kawal sampai beres.
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-white/75 max-w-xl leading-relaxed">
+          Jalan bolong, sampah numpuk, atau halte rusak di sekitarmu? Foto, kirim, dan pantau progresnya — semuanya transparan dari HP kamu. 📱
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+          <a href="login.html?mode=register" class="btn-pop btn-pop-light inline-flex items-center justify-center gap-2 rounded-2xl bg-tertiary-fixed text-primary font-bold px-6 py-3.5 text-[15px] w-full sm:w-auto">
+            Lapor Sekarang <span class="material-symbols-outlined">arrow_outward</span>
+          </a>
+          <a href="#lacak" class="inline-flex items-center justify-center gap-2 rounded-2xl glass font-semibold px-6 py-3.5 text-[15px] hover:bg-white/15 transition w-full sm:w-auto">
+            <span class="material-symbols-outlined">travel_explore</span> Lacak Tiket
+          </a>
         </div>
-        <div class="flex items-center gap-2 mt-6 text-body-sm text-on-surface-variant"><span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span></span>Layanan pengaduan aktif &middot; pantau status secara transparan</div>
+        <div class="mt-10 flex items-center gap-4">
+          <div class="flex -space-x-2.5">
+            <span class="w-9 h-9 rounded-full ring-2 ring-primary bg-[#fbcfe8] text-primary flex items-center justify-center text-sm">😎</span>
+            <span class="w-9 h-9 rounded-full ring-2 ring-primary bg-[#bbf7d0] text-primary flex items-center justify-center text-sm">🙋‍♀️</span>
+            <span class="w-9 h-9 rounded-full ring-2 ring-primary bg-tertiary-fixed text-primary flex items-center justify-center text-sm">🧑‍💻</span>
+            <span class="w-9 h-9 rounded-full ring-2 ring-primary bg-secondary-fixed text-primary flex items-center justify-center text-sm">🙌</span>
+          </div>
+          <p class="text-body-sm text-white/75"><strong id="heroCount" class="text-white text-base">0</strong> laporan sudah masuk.<br class="sm:hidden"> Giliran kamu bersuara.</p>
+        </div>
       </div>
-      <div id="lacak" class="col-span-12 lg:col-span-5">
-        <div class="card overflow-hidden">
-          <div class="h-1.5 bg-gradient-to-r from-primary via-secondary to-tertiary-fixed-dim"></div>
-          <div class="p-6">
-            <h2 class="text-headline-sm text-primary flex items-center gap-2"><span class="material-symbols-outlined text-secondary">travel_explore</span>Lacak Tiket</h2>
-            <p class="text-body-sm text-on-surface-variant mt-1">Masukkan nomor tiket untuk melihat status terkini.</p>
-            <form class="mt-4 flex gap-2" onsubmit="event.preventDefault();trackTicket()">
-              <input id="trackInput" class="inp font-mono" placeholder="#BL-202611-0042" value="#BL-202611-0042">
-              <button class="btn btn-p shrink-0">Cari</button>
-            </form>
-            <div id="trackResult" class="mt-4 bg-surface-container-low rounded-lg p-4 text-body-sm text-on-surface-variant">
-              <p class="mb-2">Contoh tiket (klik untuk melacak):</p>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="badge bg-surface-container hover:bg-surface-container-high text-primary font-mono cursor-pointer" onclick="$('trackInput').value='#BL-202611-0042';trackTicket()">#BL-202611-0042</button>
-                <button type="button" class="badge bg-surface-container hover:bg-surface-container-high text-primary font-mono cursor-pointer" onclick="$('trackInput').value='#BL-202611-0038';trackTicket()">#BL-202611-0038</button>
-                <button type="button" class="badge bg-surface-container hover:bg-surface-container-high text-primary font-mono cursor-pointer" onclick="$('trackInput').value='#BL-202611-0051';trackTicket()">#BL-202611-0051</button>
-              </div>
+
+      <!-- Track widget + floating stickers -->
+      <div id="lacak" class="col-span-12 lg:col-span-5 relative scroll-mt-24">
+        <div class="float hidden sm:flex absolute -top-6 -left-6 z-10 items-center gap-2 bg-white text-primary rounded-2xl px-3 py-2 shadow-xl text-label-sm" style="--r:-6deg">
+          <span class="w-7 h-7 rounded-full bg-[#bbf7d0] flex items-center justify-center">✅</span> Selesai dalam 6 hari
+        </div>
+        <div class="float float-d hidden sm:flex absolute -bottom-5 -right-3 z-10 items-center gap-2 bg-tertiary-fixed text-primary rounded-2xl px-3 py-2 shadow-xl text-label-sm" style="--r:5deg">
+          <span class="material-symbols-outlined" style="font-size:18px">location_on</span> GPS terverifikasi
+        </div>
+
+        <div class="relative bg-white text-on-surface rounded-[28px] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,.45)]">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-caption uppercase tracking-widest text-outline font-semibold">Cek status</p>
+              <h2 class="text-2xl font-black tracking-tight text-primary">Lacak Tiket 🔎</h2>
+            </div>
+            <span class="relative flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ade80] opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-[#22c55e]"></span></span>
+          </div>
+          <form class="mt-4 flex gap-2" onsubmit="event.preventDefault();trackTicket()">
+            <input id="trackInput" class="inp font-mono !rounded-xl" placeholder="#BL-202611-0042" value="#BL-202611-0042">
+            <button class="shrink-0 rounded-xl bg-primary text-white px-4 font-semibold hover:bg-primary-container transition flex items-center"><span class="material-symbols-outlined">arrow_forward</span></button>
+          </form>
+          <div id="trackResult" class="mt-4 bg-surface-container-low rounded-2xl p-4 text-body-sm text-on-surface-variant">
+            <p class="mb-2">Coba klik contoh tiket ini 👇</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="badge bg-white hover:bg-surface-container-high text-primary font-mono cursor-pointer shadow-sm" onclick="$('trackInput').value='#BL-202611-0042';trackTicket()">#BL-202611-0042</button>
+              <button type="button" class="badge bg-white hover:bg-surface-container-high text-primary font-mono cursor-pointer shadow-sm" onclick="$('trackInput').value='#BL-202611-0038';trackTicket()">#BL-202611-0038</button>
+              <button type="button" class="badge bg-white hover:bg-surface-container-high text-primary font-mono cursor-pointer shadow-sm" onclick="$('trackInput').value='#BL-202611-0051';trackTicket()">#BL-202611-0051</button>
             </div>
           </div>
         </div>
@@ -65,48 +153,144 @@
     </div>
   </header>
 
-  <section class="bg-primary text-on-primary">
-    <div class="max-w-7xl mx-auto px-4 py-8 md:py-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4" id="publicStats"></div>
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee-wrap relative z-10 -mt-6 bg-tertiary-fixed text-primary py-3.5 -rotate-1 shadow-lg overflow-hidden">
+    <div class="marquee font-black text-lg sm:text-xl tracking-tight whitespace-nowrap">
+      <span class="flex items-center gap-8 pr-8"><span>Jalan berlubang 🕳️</span><span>✦</span><span>Sampah numpuk 🗑️</span><span>✦</span><span>Halte rusak 🚏</span><span>✦</span><span>Lampu taman mati 💡</span><span>✦</span><span>Trotoar ambles 🚶</span><span>✦</span><span>Bangku taman patah 🪑</span><span>✦</span></span>
+      <span class="flex items-center gap-8 pr-8" aria-hidden="true"><span>Jalan berlubang 🕳️</span><span>✦</span><span>Sampah numpuk 🗑️</span><span>✦</span><span>Halte rusak 🚏</span><span>✦</span><span>Lampu taman mati 💡</span><span>✦</span><span>Trotoar ambles 🚶</span><span>✦</span><span>Bangku taman patah 🪑</span><span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- ============ STATS ============ -->
+  <section class="max-w-6xl mx-auto px-4 pt-20 pb-6">
+    <div class="reveal flex flex-wrap items-end justify-between gap-3 mb-6">
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-primary">Angka nggak bohong 📊</h2>
+      <p class="text-body-md text-on-surface-variant">Update langsung dari sistem.</p>
+    </div>
+    <div id="publicStats" class="reveal grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4"></div>
   </section>
 
-  <section id="kategori" class="max-w-7xl mx-auto px-4 py-16">
-    <h2 class="text-headline-md text-primary">Kategori Pengaduan &amp; Pemetaan Instansi</h2>
-    <p class="text-body-md text-on-surface-variant mt-1 mb-8">Distribusi otomatis berbasis aturan (<em>rule-based</em>), bukan AI. Admin pusat tetap dapat mengoreksi.</p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="catBento"></div>
+  <!-- ============ KATEGORI ============ -->
+  <section id="kategori" class="max-w-6xl mx-auto px-4 py-16 scroll-mt-20">
+    <div class="reveal max-w-2xl">
+      <span class="text-label-sm uppercase tracking-widest text-secondary font-bold">Kategori</span>
+      <h2 class="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-primary">Mau lapor apa <span class="txt-grad-dark">hari ini?</span></h2>
+      <p class="mt-3 text-body-md text-on-surface-variant">Pilih kategorinya, sistem langsung meneruskan laporanmu ke dinas yang tepat. Nggak perlu bingung harus ke mana. 🎯</p>
+    </div>
+    <div id="catBento" class="reveal mt-10 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
   </section>
 
-  <section id="alur" class="bg-surface-container-low">
-    <div class="max-w-7xl mx-auto px-4 py-16">
-      <h2 class="text-headline-md text-primary mb-10">Alur Kerja</h2>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-        <div class="hidden md:block absolute top-6 left-[12%] right-[12%] h-0.5 bg-surface-container-highest"></div>
-        <div class="relative text-center px-2"><div class="mx-auto w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center ring-4 ring-surface-container-low"><span class="material-symbols-outlined">edit_note</span></div><h3 class="text-title-md mt-3">1. Kirim Laporan</h3><p class="text-body-sm text-on-surface-variant mt-1">Isi detail, lokasi, dan foto. Tiket terbit otomatis.</p></div>
-        <div class="relative text-center px-2"><div class="mx-auto w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center ring-4 ring-surface-container-low"><span class="material-symbols-outlined">fact_check</span></div><h3 class="text-title-md mt-3">2. Verifikasi</h3><p class="text-body-sm text-on-surface-variant mt-1">Admin pusat memeriksa &amp; memastikan instansi tujuan.</p></div>
-        <div class="relative text-center px-2"><div class="mx-auto w-12 h-12 rounded-full bg-secondary text-on-primary flex items-center justify-center ring-4 ring-surface-container-low"><span class="material-symbols-outlined">engineering</span></div><h3 class="text-title-md mt-3">3. Penanganan</h3><p class="text-body-sm text-on-surface-variant mt-1">Perangkat daerah menugaskan petugas lapangan.</p></div>
-        <div class="relative text-center px-2"><div class="mx-auto w-12 h-12 rounded-full bg-primary-fixed text-primary flex items-center justify-center ring-4 ring-surface-container-low"><span class="material-symbols-outlined">task_alt</span></div><h3 class="text-title-md mt-3">4. Selesai</h3><p class="text-body-sm text-on-surface-variant mt-1">Bukti diperiksa, status diperbarui, pelapor diberi tahu.</p></div>
+  <!-- ============ CARA KERJA ============ -->
+  <section id="alur" class="relative overflow-hidden bg-primary text-white scroll-mt-20">
+    <div class="absolute inset-0 grid-lines opacity-60"></div>
+    <div class="relative max-w-6xl mx-auto px-4 py-20">
+      <div class="reveal text-center max-w-2xl mx-auto">
+        <span class="text-label-sm uppercase tracking-widest text-tertiary-fixed font-bold">Cara kerja</span>
+        <h2 class="mt-2 text-3xl sm:text-5xl font-black tracking-tight">Gampang banget, <span class="txt-grad">cuma 4 langkah.</span></h2>
+      </div>
+      <div class="reveal mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-3xl p-6 tilt">
+          <div class="flex items-center justify-between"><span class="w-12 h-12 rounded-2xl bg-tertiary-fixed text-primary flex items-center justify-center"><span class="material-symbols-outlined">photo_camera</span></span><span class="text-5xl font-black text-white/10">01</span></div>
+          <h3 class="mt-5 text-xl font-bold">Foto &amp; kirim</h3>
+          <p class="mt-1 text-body-sm text-white/70">Jepret masalahnya, tandai lokasi, kirim. Nomor tiket langsung terbit.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 tilt">
+          <div class="flex items-center justify-between"><span class="w-12 h-12 rounded-2xl bg-[#a5b4fc] text-primary flex items-center justify-center"><span class="material-symbols-outlined">fact_check</span></span><span class="text-5xl font-black text-white/10">02</span></div>
+          <h3 class="mt-5 text-xl font-bold">Diverifikasi</h3>
+          <p class="mt-1 text-body-sm text-white/70">Admin Diskominfo cek laporanmu dan memastikan dinas tujuannya pas.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 tilt">
+          <div class="flex items-center justify-between"><span class="w-12 h-12 rounded-2xl bg-[#7dd3fc] text-primary flex items-center justify-center"><span class="material-symbols-outlined">engineering</span></span><span class="text-5xl font-black text-white/10">03</span></div>
+          <h3 class="mt-5 text-xl font-bold">Dikerjakan</h3>
+          <p class="mt-1 text-body-sm text-white/70">Dinas menugaskan petugas lapangan. Progresnya bisa kamu pantau.</p>
+        </div>
+        <div class="glass rounded-3xl p-6 tilt">
+          <div class="flex items-center justify-between"><span class="w-12 h-12 rounded-2xl bg-[#bbf7d0] text-primary flex items-center justify-center"><span class="material-symbols-outlined">celebration</span></span><span class="text-5xl font-black text-white/10">04</span></div>
+          <h3 class="mt-5 text-xl font-bold">Beres! 🎉</h3>
+          <p class="mt-1 text-body-sm text-white/70">Bukti foto + GPS diperiksa, status jadi Selesai. Lingkunganmu makin oke.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="tentang" class="max-w-7xl mx-auto px-4 py-16">
-    <div class="card p-6 md:p-8 grid grid-cols-12 gap-6 items-center">
-      <div class="col-span-12 lg:col-span-8">
-        <h2 class="text-headline-md text-primary">Tentang Sistem</h2>
-        <p class="text-body-md text-on-surface-variant mt-3"><strong>SIAP Lapor Bandar Lampung</strong> (Sistem Informasi Aspirasi dan Pengaduan Masyarakat) adalah platform web yang digunakan masyarakat untuk melaporkan permasalahan layanan publik — meliputi jalan rusak, sampah dan lingkungan, serta kerusakan fasilitas umum — lengkap dengan titik lokasi dan bukti foto.</p>
-        <p class="text-body-md text-on-surface-variant mt-3">Setiap laporan memperoleh nomor tiket unik, diverifikasi dan diarahkan ke perangkat daerah yang berwenang, ditindaklanjuti oleh petugas lapangan, serta dapat dipantau perkembangan dan riwayat penanganannya secara transparan hingga tuntas.</p>
+  <!-- ============ KENAPA / TENTANG (bento) ============ -->
+  <section id="tentang" class="max-w-6xl mx-auto px-4 py-20 scroll-mt-20">
+    <div class="reveal max-w-2xl">
+      <span class="text-label-sm uppercase tracking-widest text-secondary font-bold">Tentang Laporin Geh</span>
+      <h2 class="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-primary">Suaramu tercatat, <span class="txt-grad-dark">bukan cuma didengar.</span></h2>
+      <p class="mt-3 text-body-md text-on-surface-variant"><strong class="text-primary">Laporin Geh Bandar Lampung</strong> (Sistem Informasi Aspirasi dan Pengaduan Masyarakat) adalah platform untuk melaporkan masalah layanan publik — jalan rusak, sampah &amp; lingkungan, dan fasilitas umum — lengkap dengan lokasi dan bukti foto, lalu memantau penanganannya hingga tuntas.</p>
+    </div>
+
+    <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-6 gap-4">
+      <!-- big card -->
+      <div class="md:col-span-4 md:row-span-2 relative overflow-hidden rounded-[28px] hero-mesh text-white p-7 tilt">
+        <div class="blob w-56 h-56 bg-secondary-container -right-10 -top-10"></div>
+        <div class="relative">
+          <span class="material-symbols-outlined text-tertiary-fixed" style="font-size:32px">visibility</span>
+          <h3 class="mt-3 text-2xl sm:text-3xl font-black tracking-tight">Transparan dari awal sampai akhir</h3>
+          <p class="mt-2 text-white/75 max-w-md text-body-md">Setiap langkah tercatat di riwayat tiket, jadi kamu tahu siapa yang menangani dan kapan.</p>
+          <div class="mt-6 bg-white/10 border border-white/15 rounded-2xl p-4 space-y-3 max-w-md">
+            <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:15px">person</span></span><div class="flex-1"><p class="text-label-sm">Laporan dikirim</p><p class="font-mono text-caption text-white/60">09:12 WIB</p></div><span class="text-caption">✔</span></div>
+            <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:15px">admin_panel_settings</span></span><div class="flex-1"><p class="text-label-sm">Diverifikasi Diskominfo</p><p class="font-mono text-caption text-white/60">13:40 WIB</p></div><span class="text-caption">✔</span></div>
+            <div class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-tertiary-fixed text-primary flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:15px">engineering</span></span><div class="flex-1"><p class="text-label-sm">Petugas di lokasi · 40%</p><div class="mt-1 h-1.5 rounded-full bg-white/15"><div class="h-full w-2/5 rounded-full bg-tertiary-fixed"></div></div></div></div>
+          </div>
+        </div>
       </div>
-      <div class="col-span-12 lg:col-span-4 grid grid-cols-1 gap-3">
-        <div class="bg-surface-container-low rounded-lg p-3.5 flex items-center gap-3"><span class="material-symbols-outlined text-secondary">confirmation_number</span><div><p class="text-label-md text-primary">Nomor Tiket Otomatis</p><p class="text-caption text-on-surface-variant">Pantau status laporan kapan saja</p></div></div>
-        <div class="bg-surface-container-low rounded-lg p-3.5 flex items-center gap-3"><span class="material-symbols-outlined text-secondary">alt_route</span><div><p class="text-label-md text-primary">Distribusi Terarah</p><p class="text-caption text-on-surface-variant">Diteruskan ke dinas sesuai kategori</p></div></div>
-        <div class="bg-surface-container-low rounded-lg p-3.5 flex items-center gap-3"><span class="material-symbols-outlined text-secondary">history</span><div><p class="text-label-md text-primary">Riwayat Tindak Lanjut</p><p class="text-caption text-on-surface-variant">Bukti foto &amp; koordinat lapangan</p></div></div>
+      <div class="md:col-span-2 rounded-[28px] bg-tertiary-fixed text-primary p-6 tilt">
+        <span class="material-symbols-outlined" style="font-size:28px">confirmation_number</span>
+        <h3 class="mt-2 text-xl font-black">Tiket otomatis</h3>
+        <p class="mt-1 text-body-sm text-primary/75">Langsung dapat nomor unik untuk dilacak.</p>
+        <p class="mt-4 font-mono font-bold bg-white/60 rounded-xl px-3 py-2 w-fit">#BL-202612-0058</p>
+      </div>
+      <div class="md:col-span-2 rounded-[28px] bg-white shadow-sm p-6 tilt">
+        <span class="material-symbols-outlined text-secondary" style="font-size:28px">alt_route</span>
+        <h3 class="mt-2 text-xl font-black text-primary">Langsung ke dinas</h3>
+        <p class="mt-1 text-body-sm text-on-surface-variant">Diarahkan otomatis sesuai kategori laporan.</p>
+      </div>
+      <div class="md:col-span-3 rounded-[28px] bg-secondary-fixed p-6 tilt">
+        <span class="material-symbols-outlined text-secondary" style="font-size:28px">add_a_photo</span>
+        <h3 class="mt-2 text-xl font-black text-primary">Bukti foto + GPS</h3>
+        <p class="mt-1 text-body-sm text-on-surface-variant">Petugas wajib unggah foto berkoordinat sebagai bukti pengerjaan.</p>
+      </div>
+      <div class="md:col-span-3 rounded-[28px] bg-white shadow-sm p-6 tilt">
+        <span class="material-symbols-outlined text-secondary" style="font-size:28px">lock</span>
+        <h3 class="mt-2 text-xl font-black text-primary">Akun aman</h3>
+        <p class="mt-1 text-body-sm text-on-surface-variant">Daftar cukup pakai email, diverifikasi dengan kode OTP.</p>
       </div>
     </div>
   </section>
-  <footer class="bg-primary text-on-primary/80 py-6 text-center text-body-sm">
-    <p>&copy; 2026 SIAP Lapor Bandar Lampung &middot; Sistem Informasi Aspirasi dan Pengaduan Masyarakat</p>
-    <p class="mt-2 text-caption"><a class="underline" href="login.html">Masuk / Daftar</a></p>
+
+  <!-- ============ CTA ============ -->
+  <section class="max-w-6xl mx-auto px-4 pb-20">
+    <div class="reveal relative overflow-hidden rounded-[32px] hero-mesh grain text-white px-6 py-14 sm:px-12 text-center">
+      <div class="absolute inset-0 grid-lines"></div>
+      <div class="relative">
+        <p class="text-5xl">🔊</p>
+        <h2 class="mt-3 text-3xl sm:text-5xl font-black tracking-tight">Kotamu, <span class="txt-grad">suaramu.</span></h2>
+        <p class="mt-3 text-white/75 max-w-lg mx-auto">Satu laporan kecil bisa bikin perubahan besar buat Bandar Lampung. Mulai sekarang, gratis.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="login.html?mode=register" class="btn-pop btn-pop-light inline-flex items-center gap-2 rounded-2xl bg-tertiary-fixed text-primary font-bold px-7 py-3.5">Buat Akun Gratis <span class="material-symbols-outlined">arrow_outward</span></a>
+          <a href="login.html" class="inline-flex items-center gap-2 rounded-2xl glass font-semibold px-7 py-3.5 hover:bg-white/15 transition">Sudah punya akun? Masuk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-primary text-white/70">
+    <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+      <div>
+        <p class="flex items-center gap-2.5 font-black text-white text-lg"><img src="assets/logo.svg" alt="Laporin Geh" class="w-9 h-9 rounded-xl shadow-sm"><span>Laporin Geh<span class="text-tertiary-fixed">.</span></span></p>
+        <p class="mt-2 text-body-sm">Sistem Informasi Aspirasi dan Pengaduan Masyarakat · Bandar Lampung</p>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-body-sm">
+        <a href="#lacak" class="hover:text-white">Lacak Tiket</a><a href="#kategori" class="hover:text-white">Kategori</a><a href="#alur" class="hover:text-white">Cara Kerja</a><a href="login.html" class="hover:text-white">Masuk / Daftar</a>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-caption">&copy; 2026 Laporin Geh Bandar Lampung · Darurat? Hubungi <span class="font-mono">112</span></div>
   </footer>
 </div>
+
 <script src="js/common.js"></script>
 <script src="js/public.js"></script>
 </body>

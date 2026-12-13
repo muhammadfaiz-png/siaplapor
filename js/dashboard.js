@@ -33,6 +33,7 @@ function switchMainTab(tab){
 function renderTab(){
   const R={'w-home':rWHome,'w-new':rWNew,'w-list':rWList,'w-profile':rWProfile,'p-home':rPHome,'p-list':rPList,'p-master':rPMaster,'p-users':rPUsers,'p-log':rPLog,'o-home':rOHome,'o-list':rOList};
   $('dashContent').innerHTML=R[state.tab]();
+  $('dashContent').classList.remove('anim-in'); void $('dashContent').offsetWidth; $('dashContent').classList.add('anim-in');
   if(state.tab==='w-new') initReportForm();
   if($('tbl')) filterTable();
 }
@@ -44,18 +45,29 @@ function globalSearch(q){
   const tab={warga:'w-list',pusat:'p-list',opd:'o-list'}[state.role]; switchMainTab(tab);
   if($('q')){ $('q').value=q; filterTable(); }
 }
-const pageHead=(t,s)=>`<div><h1 class="text-headline-lg text-primary">${t}</h1><p class="text-body-md text-on-surface-variant">${s}</p></div>`;
+const pageHead=(t,s)=>`<div><h1 class="text-2xl sm:text-3xl font-black tracking-tight text-primary">${t}</h1><p class="text-body-md text-on-surface-variant mt-0.5">${s}</p></div>`;
+const heroBanner=(tag,title,sub,cta='')=>`<div class="relative overflow-hidden hero-mesh text-white rounded-[28px] p-6 sm:p-7 shadow-[0_20px_50px_-20px_rgba(0,37,74,.45)]"><div class="absolute inset-0 grid-lines"></div><div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div><span class="inline-block glass text-caption font-bold uppercase tracking-widest text-tertiary-fixed px-3 py-1 rounded-full">${tag}</span><h1 class="mt-3 text-2xl sm:text-3xl font-black tracking-tight">${title}</h1><p class="mt-1 text-body-md text-white/75 max-w-xl">${sub}</p></div>${cta?`<div class="shrink-0">${cta}</div>`:''}</div></div>`;
 function toggleNotif(){
   const m=$('notifMenu'); if(!m) return;
   const open=m.classList.toggle('hidden-view');
   if(!open){
     $('notifDot').classList.add('hidden');
-    m.innerHTML=`<div class="flex justify-between items-center pb-2 mb-2 border-b border-surface-container"><span class="text-label-md text-primary">Aktivitas Terbaru</span><span class="text-caption text-outline">${logs.length} log</span></div>`+
+    m.innerHTML=`<div class="flex justify-between items-center pb-2 mb-2 border-b border-surface-container"><span class="text-label-md font-bold text-primary">Aktivitas Terbaru</span><span class="text-caption text-outline">${logs.length} log</span></div>`+
     (logs.slice(0,5).map(l=>`<div class="py-1.5 text-body-sm"><p class="text-on-surface">${esc(l[2])}</p><p class="text-caption text-outline font-mono">${l[0]} · ${esc(l[1])}</p></div>`).join('')||'<p class="text-caption text-outline py-2">Belum ada aktivitas.</p>');
   }
 }
 document.addEventListener('click',e=>{ const m=$('notifMenu'), b=$('notifBtn'); if(m&&!m.classList.contains('hidden-view')&&!m.contains(e.target)&&!b.contains(e.target)) m.classList.add('hidden-view'); });
-const kpi=(label,val,icon,tone='bg-secondary-fixed text-secondary')=>`<div class="card card-hover p-4 sm:p-5 col-span-6 lg:col-span-3"><div class="flex justify-between gap-2"><p class="text-body-sm sm:text-label-md text-on-surface-variant">${label}</p><div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full ${tone} flex items-center justify-center shrink-0"><span class="material-symbols-outlined">${icon}</span></div></div><p class="text-[32px] leading-[40px] sm:text-display-lg font-bold text-primary mt-2">${val}</p></div>`;
+const KPI_T={
+  dark:'bg-primary text-white',
+  blue:'bg-[#fee2e2] text-primary',
+  amber:'bg-tertiary-fixed text-tertiary-container',
+  mint:'bg-[#dcfce7] text-[#14532d]',
+  white:'bg-white text-primary shadow-sm'
+};
+const kpi=(label,val,icon,tone='white')=>{
+  const cls=KPI_T[tone]||KPI_T.white, dark=tone==='dark';
+  return `<div class="${cls} rounded-[24px] p-4 sm:p-5 col-span-6 lg:col-span-3 tilt"><div class="flex justify-between items-start gap-2"><p class="text-body-sm font-medium ${dark?'text-white/75':'text-primary/70'}">${label}</p><span class="w-9 h-9 rounded-xl ${dark?'bg-white/15 text-tertiary-fixed':'bg-white/70 text-primary'} flex items-center justify-center shrink-0"><span class="material-symbols-outlined">${icon}</span></span></div><p class="text-[36px] leading-none sm:text-[44px] font-black tracking-tight mt-3">${val}</p></div>`;
+};
 const cnt = (arr,s) => arr.filter(t=>t.status===s).length;
 
 
@@ -63,11 +75,11 @@ const cnt = (arr,s) => arr.filter(t=>t.status===s).length;
 const mine=()=>tickets.filter(t=>t.ownerNik===U.nik);
 function rWHome(){
   const m=mine();
-  return pageHead('Halo, '+U.nama.split(' ')[0]+' 👋','Ringkasan pengaduan Anda.')+
-  `<div class="grid grid-cols-12 gap-4">${kpi('Total Laporan',m.length,'inbox')}${kpi('Diproses',cnt(m,'Diproses'),'autorenew')}${kpi('Perlu Perbaikan',cnt(m,'Perlu Perbaikan'),'edit_note','bg-tertiary-fixed text-tertiary-container')}${kpi('Selesai',cnt(m,'Selesai'),'task_alt','bg-primary-fixed text-primary')}</div>
+  return heroBanner('Portal Masyarakat','Halo, '+esc(U.nama.split(' ')[0])+' 👋','Pantau laporanmu secara transparan atau kirim laporan baru kapan saja.',`<button class="btn-pop inline-flex items-center gap-2 rounded-2xl bg-tertiary-fixed text-primary font-bold px-5 py-3 text-body-md" onclick="switchMainTab('w-new')">Lapor Sekarang <span class="material-symbols-outlined">arrow_outward</span></button>`)+
+  `<div class="grid grid-cols-12 gap-3 sm:gap-4">${kpi('Total Laporan',m.length,'inbox','dark')}${kpi('Diproses',cnt(m,'Diproses'),'autorenew','blue')}${kpi('Perlu Perbaikan',cnt(m,'Perlu Perbaikan'),'edit_note','amber')}${kpi('Selesai',cnt(m,'Selesai'),'task_alt','mint')}</div>
   <div class="grid grid-cols-12 gap-4">
-   <div class="card p-6 col-span-12 lg:col-span-8"><h2 class="text-headline-sm text-primary mb-3">Laporan Terbaru</h2>${miniList(m.slice(0,3))}</div>
-   <div class="rounded-xl bg-primary text-on-primary p-6 col-span-12 lg:col-span-4 flex flex-col justify-between"><div><span class="material-symbols-outlined">add_circle</span><h2 class="text-headline-sm mt-2">Ada masalah di sekitar Anda?</h2><p class="text-body-sm opacity-80 mt-1">Laporkan dan pantau penanganannya.</p></div><button class="btn bg-tertiary-fixed text-tertiary-container mt-4" onclick="switchMainTab('w-new')">Buat Pengaduan</button></div>
+   <div class="card p-5 sm:p-6 col-span-12 lg:col-span-8"><div class="flex items-center justify-between mb-3"><h2 class="text-headline-sm font-black text-primary">Laporan Terbaru</h2><button class="text-caption font-semibold text-secondary hover:underline" onclick="switchMainTab('w-list')">Lihat semua →</button></div>${miniList(m.slice(0,4))}</div>
+   <div class="rounded-[24px] bg-secondary-fixed text-primary p-6 col-span-12 lg:col-span-4 flex flex-col justify-between"><div><span class="text-3xl">📸</span><h2 class="text-xl font-black tracking-tight mt-2">Tips Laporan Cepat Diproses</h2><ul class="text-body-sm text-primary/80 mt-2 space-y-1.5 list-disc pl-4"><li>Sertakan foto lokasi yang jelas</li><li>Aktifkan GPS atau pilih kecamatan</li><li>Tulis patokan jalan/tempat terdekat</li></ul></div><button class="btn btn-p !rounded-xl mt-5 w-full" onclick="switchMainTab('w-new')">Buat Pengaduan</button></div>
   </div>`;
 }
 function miniList(arr){ return arr.length?arr.map(t=>`<div class="flex items-center justify-between gap-3 py-3 cursor-pointer hover:bg-surface-container-low rounded-lg px-2" onclick="openTicket('${t.id}')"><div class="min-w-0"><p class="font-mono text-caption text-outline">${t.id}</p><p class="text-label-md truncate">${esc(t.title)}</p></div>${badge(t.status)}</div>`).join(''):'<p class="text-body-sm text-outline">Belum ada data.</p>'; }
@@ -160,7 +172,7 @@ function exportCSV(role){
   const rows=base.filter(t=>(!q||(t.id+t.title+t.district+t.agency).toLowerCase().includes(q))&&(!s||t.status===s)&&(!c||t.cat===c));
   const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const csv='\uFEFF'+[['Tiket','Judul','Kategori','Instansi','Kecamatan','Kelurahan','Status','Petugas','Progres'].map(cell).join(','),...rows.map(t=>[t.id,t.title,catById(t.cat).name,t.agency,t.district,t.kel,t.status,t.officer||'-',t.progress+'%'].map(cell).join(','))].join('\r\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download=`rekap-siaplapor-${role}.csv`; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download=`rekap-laporin-geh-${role}.csv`; a.click();
   toast(`Rekap ${rows.length} laporan diunduh`);
 }
 function filterTable(){
@@ -235,17 +247,18 @@ function rPHome(){
   const a=tickets, bars=CATS.map(c=>[c.name,a.filter(t=>t.cat===c.id).length]), mx=Math.max(...bars.map(b=>b[1]),1);
   const dists=Object.keys(DISTRICTS).map(d=>[d,a.filter(t=>t.district===d).length]), dmx=Math.max(...dists.map(d=>d[1]),1);
   const ags=Object.values(DINAS).map(d=>[d.name,a.filter(t=>t.agency===d.name).length]);
-  return pageHead('Dasbor Admin Pusat','Pemantauan keseluruhan pengaduan.')+
-  `<div class="grid grid-cols-12 gap-4">${kpi('Total Laporan',a.length,'inbox')}${kpi('Perlu Verifikasi',a.filter(t=>['Diajukan','Menunggu Verifikasi'].includes(t.status)).length,'pending_actions','bg-tertiary-fixed text-tertiary-container')}${kpi('Diproses',cnt(a,'Diproses'),'autorenew')}${kpi('Selesai',cnt(a,'Selesai'),'task_alt','bg-primary-fixed text-primary')}</div>
-  <div class="grid grid-cols-12 gap-4"><div class="card p-6 col-span-12 lg:col-span-7"><h2 class="text-headline-sm text-primary mb-4">Laporan per Kategori</h2><div class="space-y-3">${bars.map(b=>`<div><div class="flex justify-between text-body-sm"><span>${b[0]}</span><span class="font-mono">${b[1]}</span></div><div class="h-2 rounded-full bg-surface-container-high mt-1"><div class="h-2 rounded-full bg-secondary" style="width:${b[1]/mx*100}%"></div></div></div>`).join('')}</div></div>
-  <div class="card p-6 col-span-12 lg:col-span-5"><h2 class="text-headline-sm text-primary mb-3">Distribusi Status</h2><div class="space-y-2">${Object.keys(STATUS).map(s=>`<div class="flex justify-between items-center">${badge(s)}<span class="font-mono text-label-md">${cnt(a,s)}</span></div>`).join('')}</div></div></div>
-  <div class="grid grid-cols-12 gap-4"><div class="card p-6 col-span-12 lg:col-span-7"><h2 class="text-headline-sm text-primary mb-4">Laporan per Kecamatan</h2><div class="space-y-3">${dists.map(d=>`<div><div class="flex justify-between text-body-sm"><span>${d[0]}</span><span class="font-mono">${d[1]}</span></div><div class="h-2 rounded-full bg-surface-container-high mt-1"><div class="h-2 rounded-full bg-primary" style="width:${d[1]/dmx*100}%"></div></div></div>`).join('')}</div></div>
-  <div class="card p-6 col-span-12 lg:col-span-5"><h2 class="text-headline-sm text-primary mb-3">Perangkat Daerah</h2><div class="space-y-2">${ags.map(x=>`<div class="bg-surface-container-low rounded-lg p-3 flex justify-between items-center"><span class="text-body-sm">${x[0]}</span><span class="font-mono text-title-md text-primary">${x[1]}</span></div>`).join('')}</div></div></div>`;
+  const waitVer=a.filter(t=>['Diajukan','Menunggu Verifikasi'].includes(t.status)).length;
+  return heroBanner('Command Center · Diskominfo','Pusat Kendali <span class="txt-grad">Laporin Geh</span> ⚡',`Ada ${waitVer} laporan menunggu verifikasi saat ini. Pantau kategori, kecamatan, dan distribusi dinas secara real-time.`,`<button class="btn-pop inline-flex items-center gap-2 rounded-2xl bg-tertiary-fixed text-primary font-bold px-5 py-3 text-body-md" onclick="switchMainTab('p-list')">Verifikasi Laporan <span class="material-symbols-outlined">arrow_forward</span></button>`)+
+  `<div class="grid grid-cols-12 gap-3 sm:gap-4">${kpi('Total Laporan',a.length,'inbox','dark')}${kpi('Perlu Verifikasi',waitVer,'pending_actions','amber')}${kpi('Diproses',cnt(a,'Diproses'),'autorenew','blue')}${kpi('Selesai',cnt(a,'Selesai'),'task_alt','mint')}</div>
+  <div class="grid grid-cols-12 gap-4"><div class="card p-6 col-span-12 lg:col-span-7"><h2 class="text-headline-sm font-black text-primary mb-4">Laporan per Kategori</h2><div class="space-y-3">${bars.map(b=>`<div><div class="flex justify-between text-body-sm font-medium"><span>${b[0]}</span><span class="font-mono font-bold text-primary">${b[1]}</span></div><div class="h-2.5 rounded-full bg-surface-container-high mt-1.5"><div class="h-2.5 rounded-full bg-secondary" style="width:${b[1]/mx*100}%"></div></div></div>`).join('')}</div></div>
+  <div class="card p-6 col-span-12 lg:col-span-5"><h2 class="text-headline-sm font-black text-primary mb-3">Distribusi Status</h2><div class="space-y-2.5">${Object.keys(STATUS).map(s=>`<div class="flex justify-between items-center">${badge(s)}<span class="font-mono font-bold text-label-md text-primary">${cnt(a,s)}</span></div>`).join('')}</div></div></div>
+  <div class="grid grid-cols-12 gap-4"><div class="card p-6 col-span-12 lg:col-span-7"><h2 class="text-headline-sm font-black text-primary mb-4">Laporan per Kecamatan</h2><div class="space-y-3">${dists.map(d=>`<div><div class="flex justify-between text-body-sm font-medium"><span>${d[0]}</span><span class="font-mono font-bold text-primary">${d[1]}</span></div><div class="h-2.5 rounded-full bg-surface-container-high mt-1.5"><div class="h-2.5 rounded-full bg-primary" style="width:${d[1]/dmx*100}%"></div></div></div>`).join('')}</div></div>
+  <div class="card p-6 col-span-12 lg:col-span-5"><h2 class="text-headline-sm font-black text-primary mb-3">Perangkat Daerah</h2><div class="space-y-2.5">${ags.map(x=>`<div class="bg-surface-container-low rounded-xl p-3.5 flex justify-between items-center"><span class="text-body-sm font-medium">${x[0]}</span><span class="font-mono font-black text-title-md text-primary">${x[1]}</span></div>`).join('')}</div></div></div>`;
 }
 function rPList(){ return pageHead('Verifikasi Laporan','Klik laporan untuk memverifikasi atau mengoreksi.')+tableCard(tickets,'pusat'); }
 function rPMaster(){
   return pageHead('Kategori, Wilayah & Pemetaan','Kelola tabel pemetaan kategori ke instansi (category_agency_mappings) serta data wilayah.')+
-  `<div class="grid grid-cols-12 gap-4"><div class="card p-6 col-span-12 lg:col-span-7"><h2 class="text-headline-sm text-primary mb-3">Pemetaan Kategori → Instansi</h2><div class="space-y-2">${mappings.map((m,i)=>`<div class="flex items-center gap-3 bg-surface-container-low rounded-lg p-3"><span class="material-symbols-outlined text-secondary">${catById(m.cat).icon}</span><span class="text-label-md flex-1">${catById(m.cat).name}</span><select class="inp !w-72" onchange="setMapping(${i},this.value)">${Object.values(DINAS).map(x=>`<option ${x.name===m.agency?'selected':''}>${x.name}</option>`).join('')}</select></div>`).join('')}</div></div>
+  `<div class="grid grid-cols-12 gap-4"><div class="card p-5 sm:p-6 col-span-12 lg:col-span-7"><h2 class="text-headline-sm font-black text-primary mb-3">Pemetaan Kategori → Instansi</h2><div class="space-y-2.5">${mappings.map((m,i)=>`<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 bg-surface-container-low rounded-xl p-3"><div class="flex items-center gap-2.5 flex-1"><span class="material-symbols-outlined text-secondary">${catById(m.cat).icon}</span><span class="text-label-md">${catById(m.cat).name}</span></div><select class="inp w-full sm:!w-72 !bg-white" onchange="setMapping(${i},this.value)">${Object.values(DINAS).map(x=>`<option ${x.name===m.agency?'selected':''}>${x.name}</option>`).join('')}</select></div>`).join('')}</div></div>
   <div class="card p-6 col-span-12 lg:col-span-5"><h2 class="text-headline-sm text-primary mb-3">Wilayah (Kecamatan &amp; Kelurahan)</h2>
    <form class="flex gap-2 mb-3" onsubmit="event.preventDefault();addDistrict()"><input id="new-dist" class="inp" placeholder="Tambah kecamatan baru..."><button class="btn btn-p shrink-0">Tambah</button></form>
    <div class="space-y-2">${Object.entries(DISTRICTS).map(([d,k])=>`<div class="bg-surface-container-low rounded-lg p-3 space-y-2"><div class="flex justify-between items-center"><p class="text-label-md">${esc(d)}</p><button class="text-caption text-error hover:underline" onclick="delDistrict('${esc(d)}')">Hapus</button></div><div class="flex flex-wrap gap-1">${k.map(kel=>`<span class="badge bg-surface-container text-on-surface-variant">${esc(kel)} <button class="ml-1 text-error" onclick="delKel('${esc(d)}','${esc(kel)}')">&times;</button></span>`).join('')}</div><div class="flex gap-1"><input id="kel-${esc(d)}" class="inp !py-1 !text-caption !bg-white" placeholder="Tambah kelurahan..."><button type="button" class="btn btn-g !py-1 !text-caption shrink-0" onclick="addKel('${esc(d)}')">+ Kel</button></div></div>`).join('')}</div></div></div>`;
@@ -299,10 +312,10 @@ function rPLog(){
 const opdT=()=>tickets.filter(t=>t.agency===DINAS[state.dinas].name&&!UNVERIFIED.includes(t.status));
 const officerList=()=>{ const l=users.filter(u=>u.role==='petugas'&&u.dinas===state.dinas&&u.status==='Aktif').map(u=>u.nama); return l.length?l:['(belum ada petugas)']; };
 function rOHome(){
-  const a=opdT();
-  return pageHead(DINAS[state.dinas].name,'Laporan yang sudah diverifikasi Admin Diskominfo dan diteruskan ke instansi Anda.')+
-  `<div class="grid grid-cols-12 gap-4">${kpi('Laporan Masuk',a.length,'inbox')}${kpi('Menunggu Penanganan',cnt(a,'Menunggu Penanganan'),'hourglass_top','bg-tertiary-fixed text-tertiary-container')}${kpi('Diproses',cnt(a,'Diproses'),'autorenew')}${kpi('Selesai',cnt(a,'Selesai'),'task_alt','bg-primary-fixed text-primary')}</div>
-  <div class="card p-6"><h2 class="text-headline-sm text-primary mb-2">Perlu Tindakan</h2>${miniList(a.filter(t=>t.status==='Menunggu Penanganan'||(t.status==='Diproses'&&t.evidence)))}<p class="text-caption text-outline mt-2">Termasuk laporan menunggu penugasan dan bukti yang perlu diperiksa.</p></div>`;
+  const a=opdT(), need=a.filter(t=>t.status==='Menunggu Penanganan'||(t.status==='Diproses'&&t.evidence));
+  return heroBanner('Operasional Perangkat Daerah',esc(DINAS[state.dinas].name),'Laporan yang telah diverifikasi Admin Diskominfo dan diteruskan ke instansi Anda.',`<button class="btn-pop inline-flex items-center gap-2 rounded-2xl bg-tertiary-fixed text-primary font-bold px-5 py-3 text-body-md" onclick="switchMainTab('o-list')">Kelola Laporan <span class="material-symbols-outlined">arrow_forward</span></button>`)+
+  `<div class="grid grid-cols-12 gap-3 sm:gap-4">${kpi('Laporan Masuk',a.length,'inbox','dark')}${kpi('Menunggu Penanganan',cnt(a,'Menunggu Penanganan'),'hourglass_top','amber')}${kpi('Diproses',cnt(a,'Diproses'),'autorenew','blue')}${kpi('Selesai',cnt(a,'Selesai'),'task_alt','mint')}</div>
+  <div class="card p-6"><div class="flex items-center justify-between mb-2"><h2 class="text-headline-sm font-black text-primary">Perlu Tindakan (${need.length})</h2><button class="text-caption font-semibold text-secondary hover:underline" onclick="switchMainTab('o-list')">Buka daftar →</button></div>${miniList(need)}<p class="text-caption text-outline mt-3">Termasuk laporan menunggu penugasan petugas dan bukti lapangan yang perlu diperiksa.</p></div>`;
 }
 function rOList(){ return pageHead('Laporan Instansi','Filter, tugaskan petugas, dan periksa bukti.')+tableCard(opdT(),'opd'); }
 /* init */

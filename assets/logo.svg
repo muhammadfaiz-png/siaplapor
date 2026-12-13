@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c81e1e"/>
+      <stop offset="55%" stop-color="#8b121c"/>
+      <stop offset="100%" stop-color="#4a070d"/>
+    </linearGradient>
+    <linearGradient id="siger" x1="10" y1="12" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff8db"/>
+      <stop offset="48%" stop-color="#fde068"/>
+      <stop offset="100%" stop-color="#d98a0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Modern squircle container (Merah Nusantara) -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#fde68a" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Iconic minimalist Siger Lampung silhouette -->
+  <path d="M8 33.5
+           C10.5 28 13.2 24.5 15.2 23.5
+           L18.5 31.2
+           L23.5 20.5
+           L27.2 29
+           L32 14
+           L36.8 29
+           L40.5 20.5
+           L45.5 31.2
+           L48.8 23.5
+           C50.8 24.5 53.5 28 56 33.5
+           C53.2 38.8 48.2 42 42 42.6
+           C38.6 42.9 35.4 41.2 32 39.2
+           C28.6 41.2 25.4 42.9 22 42.6
+           C15.8 42 10.8 38.8 8 33.5Z"
+        fill="url(#siger)"/>
+
+  <!-- Clean geometric forehead ornament -->
+  <path d="M32 29.8L35 33.6L32 37.4L29 33.6Z" fill="#7a0d16"/>
+
+  <!-- Crisp white civic signal arc + gold pulse dot -->
+  <path d="M23.5 47.5C26 49.6 28.9 50.8 32 50.8C35.1 50.8 38 49.6 40.5 47.5"
+        stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="45.2" r="2.4" fill="#fde68a"/>
+</svg>

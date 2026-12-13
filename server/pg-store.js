@@ -1,4 +1,4 @@
-// Adapter PostgreSQL untuk SIAP Lapor Bandar Lampung
+// Adapter PostgreSQL untuk Laporin Geh Bandar Lampung
 const fs = require('fs'), path = require('path'), { Pool } = require('pg');
 let pool = null;
 const q = (sql, params) => pool.query(sql, params);

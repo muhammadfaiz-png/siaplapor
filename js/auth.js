@@ -18,7 +18,7 @@ function switchRole(r){ st.role=r; if(r==='aparatur') st.mode='login'; render();
 function toggleMode(m){ st.mode=m; render(); }
 function render(){
   const w=st.role==='warga', reg=st.mode==='register'&&w;
-  [['warga',w],['aparatur',!w]].forEach(([k,a])=>$('roleTab-'+k).className='btn '+(a?'bg-surface-container-lowest text-primary shadow-sm':'text-on-surface-variant'));
+  [['warga',w],['aparatur',!w]].forEach(([k,a])=>$('roleTab-'+k).className='btn !rounded-xl '+(a?'bg-surface-container-lowest text-primary font-semibold shadow-sm':'text-on-surface-variant'));
   $('authTitle').textContent=reg?'Daftar Akun Masyarakat':'Masuk';
   $('authSub').textContent=w?(reg?'Daftar dengan email dan kata sandi, lalu verifikasi kode email.':'Masuk menggunakan email dan kata sandi Anda.'):'Khusus aparatur pemerintah daerah dan petugas lapangan.';
   $('f-aparatur').classList.toggle('hidden-view',w);

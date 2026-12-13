@@ -3,33 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Masuk / Daftar — SIAP Lapor Bandar Lampung</title>
+<title>Masuk / Daftar — Laporin Geh Bandar Lampung</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
 <script src="js/tailwind-config.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="view-auth" class="min-h-screen bg-surface flex items-center justify-center p-4">
-  <div class="max-w-6xl w-full grid grid-cols-12 rounded-xl overflow-hidden shadow-sm">
-    <div class="hidden md:flex col-span-5 bg-primary text-on-primary p-10 flex-col justify-between">
-      <div>
-        <div class="flex items-center gap-2 font-bold text-title-md"><span class="material-symbols-outlined">campaign</span>SIAP Lapor</div>
-        <h2 class="text-headline-md mt-10">Suara Anda, dasar layanan publik yang lebih baik.</h2>
-        <p class="text-body-md mt-4 opacity-80">“Pengaduan yang tercatat, terarah, dan terpantau adalah langkah awal pelayanan yang transparan.”</p>
+  <div class="max-w-5xl w-full grid grid-cols-12 rounded-[28px] overflow-hidden shadow-[0_24px_64px_-20px_rgba(0,37,74,.22)] bg-surface-container-lowest">
+    <div class="hidden md:flex col-span-5 relative overflow-hidden hero-mesh text-on-primary p-9 flex-col justify-between">
+      <div class="absolute inset-0 grid-lines"></div>
+      <div class="relative">
+        <a href="index.html" class="inline-flex items-center gap-2.5 font-black tracking-tight text-lg text-white">
+          <img src="assets/logo.svg" alt="Laporin Geh" class="w-10 h-10 rounded-xl shadow-md">
+          <span>Laporin Geh<span class="text-tertiary-fixed">.</span></span>
+        </a>
+        <h2 class="text-3xl font-black tracking-tight leading-tight mt-10">Suaramu,<br><span class="txt-grad">perubahan nyata.</span></h2>
+        <p class="text-body-md mt-4 text-white/75 leading-relaxed">Laporkan masalah di sekitar Bandar Lampung, pantau progresnya secara transparan sampai tuntas.</p>
+        <div class="mt-6 flex flex-wrap gap-2 text-caption">
+          <span class="glass rounded-full px-3 py-1">⚡ Auto-routing dinas</span>
+          <span class="glass rounded-full px-3 py-1">📍 Bukti foto + GPS</span>
+        </div>
       </div>
-      <div class="bg-primary-container/60 rounded-lg p-4 text-body-sm"><div class="flex gap-2"><span class="material-symbols-outlined">emergency</span><div><strong>Kondisi darurat?</strong><br>Hubungi layanan darurat <span class="font-mono">112</span> untuk penanganan segera.</div></div></div>
+      <div class="relative glass rounded-2xl p-4 text-body-sm"><div class="flex gap-2.5"><span class="material-symbols-outlined text-tertiary-fixed">emergency</span><div><strong>Kondisi darurat?</strong><br><span class="text-white/80">Hubungi layanan darurat <span class="font-mono font-bold text-tertiary-fixed">112</span> untuk penanganan segera.</span></div></div></div>
     </div>
-    <div class="col-span-12 md:col-span-7 bg-surface-container-lowest p-5 sm:p-6 md:p-10">
-      <div class="flex md:hidden items-center justify-between bg-primary text-on-primary rounded-lg px-4 py-2.5 mb-4"><span class="flex items-center gap-1.5 font-semibold text-body-sm"><span class="material-symbols-outlined" style="font-size:18px">campaign</span>SIAP Lapor</span><span class="font-mono text-caption opacity-90">Darurat: 112</span></div>
-      <a href="index.html" class="text-body-sm text-secondary flex items-center gap-1 mb-4 w-fit"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Beranda</a>
-      <div class="bg-surface-container p-1 rounded-lg grid grid-cols-2 gap-1 mb-6">
-        <button id="roleTab-warga" class="btn" onclick="switchRole('warga')">Masyarakat</button>
-        <button id="roleTab-aparatur" class="btn" onclick="switchRole('aparatur')">Aparatur / Petugas</button>
+    <div class="col-span-12 md:col-span-7 bg-surface-container-lowest p-5 sm:p-7 md:p-10">
+      <div class="flex md:hidden items-center justify-between hero-mesh text-on-primary rounded-2xl px-4 py-3 mb-5"><span class="flex items-center gap-2 font-black text-body-md"><img src="assets/logo.svg" alt="Laporin Geh" class="w-8 h-8 rounded-lg shadow-sm"><span>Laporin Geh<span class="text-tertiary-fixed">.</span></span></span><span class="font-mono text-caption bg-white/15 px-2.5 py-1 rounded-full">Darurat 112</span></div>
+      <a href="index.html" class="text-body-sm text-secondary font-medium flex items-center gap-1 mb-4 w-fit hover:underline"><span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Kembali ke Beranda</a>
+      <div class="bg-surface-container p-1.5 rounded-2xl grid grid-cols-2 gap-1 mb-6">
+        <button id="roleTab-warga" class="btn !rounded-xl" onclick="switchRole('warga')">Masyarakat</button>
+        <button id="roleTab-aparatur" class="btn !rounded-xl" onclick="switchRole('aparatur')">Aparatur / Petugas</button>
       </div>
-      <h1 id="authTitle" class="text-headline-md text-primary">Masuk</h1>
+      <h1 id="authTitle" class="text-2xl sm:text-3xl font-black tracking-tight text-primary">Masuk</h1>
       <p id="authSub" class="text-body-sm text-on-surface-variant mb-5"></p>
       <form id="authForm" onsubmit="event.preventDefault();submitAuth()" novalidate class="space-y-4">
         <div id="f-aparatur" class="hidden-view"><label class="lbl">Peran</label>

@@ -1,13 +1,13 @@
 tailwind.config = {
   theme: { extend: {
     colors: {
-      primary:'#00254a','primary-container':'#173b65','on-primary':'#ffffff','primary-fixed':'#d4e3ff',
-      secondary:'#0051d5','secondary-container':'#316bf3','secondary-fixed':'#dbe1ff',
-      'tertiary-fixed':'#ffdf99','tertiary-fixed-dim':'#f0c04f','tertiary-container':'#4b3700',
-      error:'#ba1a1a','error-container':'#ffdad6',
-      surface:'#f8f9ff',background:'#f8f9ff','surface-container-lowest':'#ffffff','surface-container-low':'#eff4ff',
-      'surface-container':'#e5eeff','surface-container-high':'#dce9ff','surface-container-highest':'#d3e4fe',
-      'on-surface':'#0b1c30','on-surface-variant':'#43474f',outline:'#73777f'
+      primary:'#8b121c','primary-container':'#b91c1c','on-primary':'#ffffff','primary-fixed':'#dcfce7',
+      secondary:'#c81e1e','secondary-container':'#dc2626','secondary-fixed':'#fee2e2',
+      'tertiary-fixed':'#fde68a','tertiary-fixed-dim':'#f59e0b','tertiary-container':'#713f12',
+      error:'#991b1b','error-container':'#fee2e2',
+      surface:'#f9fafb',background:'#f9fafb','surface-container-lowest':'#ffffff','surface-container-low':'#f4f4f5',
+      'surface-container':'#ebebee','surface-container-high':'#e2e2e7','surface-container-highest':'#d4d4dc',
+      'on-surface':'#18181b','on-surface-variant':'#52525b',outline:'#71717a'
     },
     fontFamily:{ sans:['Inter','sans-serif'] },
     fontSize:{

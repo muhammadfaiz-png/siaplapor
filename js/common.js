@@ -1,20 +1,20 @@
-/* ================= SIAP Lapor — fungsi bersama ================= */
+/* ================= Laporin Geh — fungsi bersama ================= */
 const CATS = [
   { id: 'jalan', name: 'Jalan Rusak', icon: 'add_road', agency: 'Dinas Pekerjaan Umum', ex: 'Jalan berlubang, amblas, bergelombang, jembatan rusak' },
   { id: 'sampah', name: 'Sampah & Lingkungan', icon: 'delete', agency: 'Dinas Lingkungan Hidup', ex: 'Sampah menumpuk, saluran tersumbat sampah, pencemaran' },
   { id: 'fasum', name: 'Fasilitas Umum Rusak', icon: 'park', agency: 'Dinas Perumahan dan Kawasan Permukiman', ex: 'Taman, halte, lampu taman, bangku & trotoar rusak' }
 ];
 const catById = id => CATS.find(c => c.id === id);
-let DISTRICTS = { 'Tanjung Karang Pusat': ['Pasir Gintung', 'Enggal', 'Kaliawi'], 'Kedaton': ['Kedaton', 'Sidodadi', 'Surabaya'], 'Rajabasa': ['Rajabasa', 'Gedong Meneng', 'Labuhan Ratu'], 'Sukarame': ['Sukarame', 'Way Dadi', 'Korpri Jaya'], 'Teluk Betung Selatan': ['Gunung Mas', 'Pesawahan', 'Sumur Putri'] };
+let DISTRICTS = { 'Tanjung Karang Pusat': ['Pasir Gintung', 'Enggal', 'Kaliawi'], 'Kedaton': ['Kedaton', 'Penengahan', 'Penengahan Raya', 'Sidodadi', 'Sukamenanti', 'Sukamenanti Baru', 'Surabaya'], 'Rajabasa': ['Rajabasa', 'Gedong Meneng', 'Labuhan Ratu'], 'Sukarame': ['Sukarame', 'Way Dadi', 'Korpri Jaya'], 'Teluk Betung Selatan': ['Gunung Mas', 'Pesawahan', 'Sumur Putri'] };
 const DIST_GEO = { 'Tanjung Karang Pusat': [-5.4249, 105.2606], 'Kedaton': [-5.4020, 105.2650], 'Rajabasa': [-5.3650, 105.2420], 'Sukarame': [-5.3830, 105.2970], 'Teluk Betung Selatan': [-5.4500, 105.2650] };
 const CITY_CENTER = [-5.4292, 105.2625];
 const STATUS = {
   'Diajukan': 'bg-tertiary-fixed text-tertiary-container',
   'Menunggu Verifikasi': 'bg-tertiary-fixed text-tertiary-container',
   'Perlu Perbaikan': 'bg-tertiary-fixed text-tertiary-container',
-  'Menunggu Penanganan': 'bg-secondary-fixed text-primary',
-  'Diproses': 'bg-secondary-container text-on-primary',
-  'Selesai': 'bg-primary-fixed text-primary',
+  'Menunggu Penanganan': 'bg-[#e0e7ff] text-[#3730a3]',
+  'Diproses': 'bg-[#1d4ed8] text-white',
+  'Selesai': 'bg-[#dcfce7] text-[#14532d]',
   'Ditolak': 'bg-error-container text-error'
 };
 const DINAS = {
