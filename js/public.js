@@ -1,8 +1,8 @@
 /* ================= PUBLIK (landing) ================= */
 const CAT_STYLE = {
-  jalan:  { emoji:'🕳️', bg:'bg-[#fee2e2]', chip:'bg-white/75', tag:'Paling sering dilaporkan' },
-  sampah: { emoji:'🗑️', bg:'bg-[#dcfce7]', chip:'bg-white/75', tag:'Biar lingkungan tetap bersih' },
-  fasum:  { emoji:'🚏', bg:'bg-[#fef3c7]', chip:'bg-white/75', tag:'Taman, halte, trotoar' }
+  jalan:  { img:'assets/cat-jalan.jpg', bg:'bg-white', chip:'bg-[#fee2e2] text-primary', tag:'Paling sering dilaporkan' },
+  sampah: { img:'assets/cat-sampah.jpg', bg:'bg-white', chip:'bg-[#dcfce7] text-[#14532d]', tag:'Biar lingkungan tetap bersih' },
+  fasum:  { img:'assets/cat-fasum.jpg', bg:'bg-white', chip:'bg-[#fef3c7] text-tertiary-container', tag:'Taman, halte, trotoar' }
 };
 let firstRender = true;
 
@@ -30,17 +30,20 @@ function renderPublic(){
   document.querySelectorAll('#publicStats [data-count]').forEach(el=>countUp(el, +el.dataset.count));
   countUp($('heroCount'), total);
 
-  $('catBento').innerHTML=CATS.map(c=>{ const st=CAT_STYLE[c.id]||{emoji:'📍',bg:'bg-white',chip:'bg-surface-container-low',tag:''};
-    return `<a href="login.html?mode=register" class="group ${st.bg} rounded-[28px] p-6 tilt flex flex-col justify-between min-h-[260px]">
-      <div class="flex items-start justify-between">
-        <span class="text-5xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">${st.emoji}</span>
-        <span class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center transition-transform group-hover:rotate-45"><span class="material-symbols-outlined" style="font-size:20px">arrow_outward</span></span>
+  $('catBento').innerHTML=CATS.map(c=>{ const st=CAT_STYLE[c.id]||{img:'',bg:'bg-white',chip:'bg-surface-container-low text-primary',tag:''};
+    return `<a href="login.html?mode=register" class="group ${st.bg} rounded-[28px] overflow-hidden shadow-sm tilt flex flex-col">
+      <div class="relative aspect-video w-full overflow-hidden bg-surface-container">
+        <img src="${st.img}" alt="${esc(c.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"></div>
+        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-primary rounded-full px-3 py-1 text-[11px] font-bold tracking-wide shadow-sm">${st.tag}</span>
+        <span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-md transition-transform group-hover:rotate-45"><span class="material-symbols-outlined" style="font-size:20px">arrow_outward</span></span>
       </div>
-      <div class="mt-6">
-        <p class="text-caption uppercase tracking-widest text-primary/60 font-bold">${st.tag}</p>
-        <h3 class="mt-1 text-2xl font-black tracking-tight text-primary">${c.name}</h3>
-        <p class="mt-1 text-body-sm text-primary/75">${c.ex}</p>
-        <span class="mt-4 inline-flex items-center gap-1.5 ${st.chip} rounded-full px-3 py-1.5 text-caption text-primary font-semibold"><span class="material-symbols-outlined" style="font-size:14px">account_balance</span>${c.agency}</span>
+      <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black tracking-tight text-primary">${c.name}</h3>
+          <p class="mt-1.5 text-body-sm text-on-surface-variant">${c.ex}</p>
+        </div>
+        <span class="mt-4 inline-flex items-center gap-1.5 ${st.chip} rounded-full px-3 py-1.5 text-caption font-semibold w-fit"><span class="material-symbols-outlined" style="font-size:14px">account_balance</span>${c.agency}</span>
       </div></a>`; }).join('');
   firstRender = false;
 }

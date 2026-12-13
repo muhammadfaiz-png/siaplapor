@@ -98,7 +98,7 @@ const delPending = async k => pg ? await pg.deleteOtp(k) : pending.delete(k);
 const mailBody = code => `Halo,\n\nKode verifikasi pendaftaran Laporin Geh Bandar Lampung Anda adalah:\n\n    ${code}\n\nKode berlaku 10 menit. Jangan bagikan kode ini kepada siapa pun.\n\n— Laporin Geh Bandar Lampung`;
 
 /* ---------- routing ---------- */
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
 const readBody = req => {
   if (req.body !== undefined) { try { return Promise.resolve(typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {})); } catch (e) { return Promise.resolve({}); } }
